@@ -1,0 +1,185 @@
+@import 'tailwindcss';
+
+@source '../views';
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+
+.dice .diceFace {
+    box-sizing: border-box;
+    position: absolute;
+    width: 100px;
+    height: 100px;
+    background-color: #f6f3f0;
+    border: 2px solid #f9f7f5;
+    border-radius: 20px;
+    transform-style: preserve-3d;
+    transition: 0.5s;
+}
+
+.dice .diceFace::before {
+    position: absolute;
+    content: "";
+    width: 100%;
+    height: 100%;
+    background-color: #f9f7f5;
+    border-radius: 20px;
+    transform: translateZ(-1px);
+}
+
+.dice .diceFace::after {
+    position: absolute;
+    content: "";
+    width: 20px;
+    height: 20px;
+    top: 50%;
+    left: 50%;
+    margin: -10px 0 0 -10px;
+    background-color: #131210;
+    border-radius: 100%;
+    transform: translateZ(1px);
+}
+
+.dice .front {
+    transform: translateZ(50px);
+}
+
+.dice .front::after {
+    width: 40px;
+    height: 40px;
+    margin: -20px 0 0 -20px;
+    background-color: #f63330;
+}
+
+.dice .up {
+    transform: rotateX(90deg) translateZ(50px);
+}
+
+.dice .up::after {
+    margin: -30px 0 0 -30px;
+    box-shadow: 40px 40px #131210;
+}
+
+.dice .left {
+    transform: rotateY(-90deg) translateZ(50px);
+}
+
+.dice .left::after {
+    margin: -40px 0 0 -40px;
+    box-shadow: 30px 30px #131210, 60px 60px #131210;
+}
+
+.dice .right {
+    transform: rotateY(90deg) translateZ(50px);
+}
+
+.dice .right::after {
+    margin: -30px 0 0 -30px;
+    background-color: #f63330;
+    box-shadow: 40px 0 #f63330, 0 40px #f63330,
+    40px 40px #f63330;
+}
+
+.dice .bottom {
+    transform: rotateX(-90deg) translateZ(50px);
+}
+
+.dice .bottom::after {
+    margin: -36px 0 0 -36px;
+    box-shadow: 26px 26px #131210, 52px 52px #131210,
+    52px 0 #131210, 0 52px #131210;
+}
+
+.dice .back {
+    transform: rotateX(180deg) translateZ(50px);
+}
+
+.dice .back::after {
+    margin: -40px 0 0 -30px;
+    box-shadow: 40px 0 #131210, 0 30px #131210,
+    40px 30px #131210, 0 60px #131210, 40px 60px #131210;
+}
+
+/* dice - base styles */
+.dice {
+    position: absolute;
+    width: 100px;
+    height: 100px;
+    top: calc(50% - 50px);
+    left: calc(50% - 50px);
+    transform-style: preserve-3d;
+    transform: rotate3d(0, 0.9, 0.9, 90deg);
+    transition: 0.5s cubic-bezier(0.42, 1.57, 0.62, 0.86);
+}
+
+.dice.throw {
+    animation: rotateDice 0.7s ease-in reverse, throwDice 1s linear;
+}
+
+.diceWrap {
+    position: absolute;
+    width: 200px;
+    height: 200px;
+    top: calc(50% - 100px);
+    left: calc(50% - 100px);
+}
+
+.diceWrap::before {
+    position: absolute;
+    content: "";
+    width: 70%;
+    height: 10%;
+    top: 90%;
+    left: 15%;
+    background: rgba(0, 0, 0, 0.2);
+    border-radius: 100%;
+    filter: blur(10px);
+}
+
+/* keyframes */
+@keyframes rotateDice {
+    30% {
+        transform: rotate3d(1, 1, 1, 0deg);
+    }
+    100% {
+        transform: rotate3d(1, 1, 1, 720deg);
+    }
+}
+
+@keyframes throwDice {
+    20% {
+        margin-top: -100px;
+    }
+    40% {
+        margin-top: 0;
+    }
+    60% {
+        margin-top: -30px;
+    }
+    80% {
+        margin-top: 0;
+    }
+    85% {
+        margin-top: -10px;
+    }
+    90% {
+        margin-top: 0;
+    }
+    95% {
+        margin-top: -3px;
+    }
+    100% {
+        margin-top: 0;
+    }
+}
+
+/* scene */
+.controller {
+    position: absolute;
+    width: 200px;
+    padding: 20px;
+    bottom: 0;
+    right: 0;
+    background-color: rgba(0, 0, 0, 0.5);
+    color: white;
+    text-align: center;
+    line-height: 40px;
+}
